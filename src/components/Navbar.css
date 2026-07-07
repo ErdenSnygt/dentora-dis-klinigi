@@ -1,0 +1,149 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.navbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.navbar-link {
+  position: relative;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--color-navy);
+  padding-bottom: 6px;
+}
+
+.navbar-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--color-primary);
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+}
+
+.navbar-link:hover {
+  color: var(--color-primary);
+}
+
+.navbar-link.is-active {
+  color: var(--color-primary);
+}
+
+.navbar-link.is-active::after {
+  transform: scaleX(1);
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.navbar-phone {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar-phone-icon {
+  width: 34px;
+  height: 34px;
+}
+
+.navbar-phone small {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--color-text-light);
+}
+
+.navbar-phone strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--color-navy);
+  font-weight: 700;
+}
+
+.navbar-cta {
+  padding: 12px 22px;
+}
+
+.navbar-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--color-navy);
+  padding: 4px;
+}
+
+@media (max-width: 1080px) {
+  .navbar-phone {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .navbar-nav {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    background: var(--color-white);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 8px 24px 20px;
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-8px);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+  }
+
+  .navbar-nav.is-open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .navbar-link {
+    width: 100%;
+    padding: 12px 0;
+  }
+
+  .navbar-toggle {
+    display: block;
+  }
+
+  .navbar-cta span {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .navbar-cta {
+    padding: 10px 14px;
+  }
+}

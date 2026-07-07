@@ -1,0 +1,128 @@
+.doctors-page .doctors-section {
+  padding-top: 40px;
+  padding-bottom: 64px;
+}
+
+.doctors-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 26px;
+}
+
+.doctor-card {
+  overflow: hidden;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.doctor-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.doctor-avatar {
+  width: 116px;
+  margin: 32px auto 0;
+  border-radius: 50%;
+  box-shadow: 0 10px 24px rgba(13, 154, 144, 0.25);
+}
+
+.doctor-card-body {
+  padding: 20px;
+}
+
+.doctor-card-body h3 {
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+}
+
+.doctor-title {
+  display: block;
+  font-weight: 600;
+  font-size: 0.86rem;
+  margin-bottom: 12px;
+}
+
+.doctor-card-body > p {
+  font-size: 0.86rem;
+  color: var(--color-text-light);
+  margin-bottom: 16px;
+  min-height: 60px;
+}
+
+.doctor-social {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.doctor-social a {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.doctor-social a:hover {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+.doctors-bottom-strip {
+  background: var(--color-bg-alt);
+  padding: 48px 0;
+}
+
+.doctors-bottom-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+.doctor-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.doctor-feature .icon-circle {
+  width: 42px;
+  height: 42px;
+}
+
+.doctor-feature strong {
+  display: block;
+  color: var(--color-navy);
+  margin-bottom: 4px;
+  font-size: 0.92rem;
+}
+
+.doctor-feature p {
+  font-size: 0.82rem;
+  color: var(--color-text-light);
+}
+
+@media (max-width: 1080px) {
+  .doctors-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .doctors-bottom-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .doctors-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .doctors-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
